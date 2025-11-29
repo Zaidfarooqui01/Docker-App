@@ -3,7 +3,7 @@ const app = express(); //creating express app
 const path = require("path"); //importing path module
 const MongoClient = require("mongodb").MongoClient; //importing mongodb module
 
-const PORT = 5050; //defining port number
+const PORT = process.env.PORT || 5050; //defining port number (if deployed on cloud, use process.env.PORT then fallback to 5050)
 app.use(express.urlencoded({ extended: true })); //middleware to parse urlencoded data
 app.use(express.static("public")); //serving static files from public directory
 
